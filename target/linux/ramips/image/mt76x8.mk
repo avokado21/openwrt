@@ -1531,6 +1531,17 @@ define Device/zyxel_keenetic-extra-ii
 endef
 TARGET_DEVICES += zyxel_keenetic-extra-ii
 
+define Device/zyxel_keenetic-start-ii
+  IMAGE_SIZE := 7872k
+  BLOCKSIZE := 64k
+  DEVICE_VENDOR := ZyXEL
+  DEVICE_MODEL := Keenetic Start II
+  IMAGES += factory.bin
+  IMAGE/factory.bin := $$(sysupgrade_bin) | pad-to $$$$(BLOCKSIZE) | \
+        check-size | zyimage -d 4864 -v "ZyXEL Keenetic Start II"
+endef
+TARGET_DEVICES += zyxel_keenetic-start-ii
+
 define Device/teltonika_rut200
   DEVICE_VENDOR := Teltonika
   DEVICE_MODEL := RUT200
